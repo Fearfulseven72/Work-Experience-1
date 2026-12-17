@@ -205,31 +205,15 @@ img {
   background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
 }
 
-.site-header--home .container {
-  flex-wrap: nowrap;
-}
-
-.site-header--home nav {
-  min-width: 0;
-}
-
 .site-header--home .nav-links {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-.site-header--home .nav-links li {
-  min-width: 0;
+  gap: 12px 0;
+  justify-content: center;
 }
 
 .site-header--home .nav-links a {
   display: block;
   padding: 0 14px;
   white-space: nowrap;
-}
-
-.site-header--home .nav-links li:last-child {
-  flex-shrink: 0;
 }
 
 .site-header--home .nav-links .btn {
@@ -267,7 +251,7 @@ img {
 }
 
 .hero-media {
-  width: 600px;
+  width: min(600px, 53%);
   flex-shrink: 0;
 }
 
@@ -755,7 +739,32 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 980px) {
+  .site-header--home .container {
+    justify-content: center;
+    padding-block: 16px;
+  }
+
+  .site-header--home nav {
+    flex-basis: 100%;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+    gap: 32px;
+    max-width: 688px;
+  }
+
+  .hero-media {
+    width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+
   h1 {
     font-size: 40px;
   }
